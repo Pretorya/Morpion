@@ -1,4 +1,6 @@
 class Board
+  attr_accessor :cells
+
   def initialize
     @cells = [
       [" ", " ", " "],
@@ -14,7 +16,7 @@ class Board
 
     row_labels = ["A", "B", "C"]
 
-    row_labels.each_with_index do |label, i|
+    row_labels.each_with_index do |label, i| #affiche le plateau de jeu par une boucle
       print "#{label} |"
       @cells[i].each do |cell|
         print " #{colorize(cell)} |"
@@ -27,21 +29,21 @@ class Board
   end
 
   def update_cell(position, symbol)
-    row, col = convert_position(position)
+    row, col = convert_position(position) #Change le contenu de la cell (" " => symbol)
     @cells[row][col] = symbol
   end
 
   def position_free?(position)
-    row, col = convert_position(position)
+    row, col = convert_position(position)   #déterminer si il y a un espaace dans la cell
     @cells[row][col] == " "
   end
 
   def valid_position?(position)
-    position.match?(/^[ABC][123]$/)
+    position.match?(/^[ABC][123]$/)   #détermine avec le regex si la position est comprise dans le spectre ABC 123
   end
 
   def convert_position(position)
-    row = position[0].ord - "A".ord
+    row = position[0].ord - "A".ord   #Fais en sorte que les cells soit identifiable par le couple de coordonées (A1, C3, ...)
     col = position[1].to_i - 1
     [row, col]
   end
@@ -62,13 +64,13 @@ class Board
 
 
   def full?
-    @cells.flatten.none? { |cell| cell == " " }
+    @cells.flatten.none? { |cell| cell == " " } #On regarde si il n'y a plus de " " dans les cells
   end
 
   def colorize(cell)
     if cell == "X"
       "\e[31m#{cell}\e[0m"   # rouge
-    elsif cell == "O"
+    elsif cell == "O"                       #On change la couleur de la cell en fonction du symbol présent dessus grace au code ANSI
       "\e[34m#{cell}\e[0m"   # bleu
     else
       cell

@@ -6,7 +6,7 @@ loop do
   game = Game.new
   game.play
 
-  ask "Play again? (y/n)"
+  puts "Play again? (y/n)"
   answer = gets.chomp
 
   break if answer != "y"
